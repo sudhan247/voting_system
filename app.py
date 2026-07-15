@@ -1059,7 +1059,7 @@ def init_db():
                     'President of DMK and son of legendary leader M. Karunanidhi. '
                     'Known for welfare schemes, industrial investments, and social justice policies.'
                 ),
-                image_url='/static/images/stalin.jpg',
+                image_url='/_s/images/stalin.jpg',
             ),
             Candidate(
                 name='Edappadi K. Palaniswami',
@@ -1069,7 +1069,7 @@ def init_db():
                     'Known for infrastructure development, TASMAC reforms, and managing '
                     'the state during the Cyclone Gaja recovery and early COVID-19 period.'
                 ),
-                image_url='/static/images/eps.jpg',
+                image_url='/_s/images/eps.jpg',
             ),
             Candidate(
                 name='Thalapathy Vijay',
@@ -1079,7 +1079,7 @@ def init_db():
                     'Entered active politics in 2024 with a focus on youth empowerment, '
                     'social equality, and anti-corruption governance.'
                 ),
-                image_url='/static/images/vijay.jpg',
+                image_url='/_s/images/vijay.jpg',
             ),
             Candidate(
                 name='Seeman',
@@ -1089,7 +1089,7 @@ def init_db():
                     'Advocates for Tamil Eelam, farmers\' rights, and opposes Hindi imposition. '
                     'Known for grassroots mobilisation across Tamil Nadu.'
                 ),
-                image_url='/static/images/seeman.jpg',
+                image_url='/_s/images/seeman.jpg',
             ),
             Candidate(
                 name='K. Annamalai',
@@ -1099,7 +1099,7 @@ def init_db():
                     'Known for his aggressive campaigning style, anti-corruption stance, '
                     'and efforts to expand the BJP\'s footprint in Tamil Nadu.'
                 ),
-                image_url='/static/images/annamalai.jpg',
+                image_url='/_s/images/annamalai.jpg',
             ),
         ]
         db.session.add_all(candidates)
