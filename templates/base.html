@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}TN Votes{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗳</text></svg>" />
+</head>
+<body>
+
+  <!-- ===== Site Header ===== -->
+  <header class="site-header">
+    <a href="{{ url_for('index') }}" class="site-logo">
+      <span class="logo-icon">🗳</span>
+      TN<span class="logo-accent">Votes</span>
+    </a>
+
+    <nav class="site-nav">
+      {% if session.get('admin_logged_in') %}
+        <span class="nav-username">👤 {{ session.get('admin_username', 'Admin') }}</span>
+        <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('admin_logout') }}">Logout</a>
+      {% elif session.get('voter_verified') %}
+        <form action="{{ url_for('voter_logout') }}" method="post" style="margin:0">
+          <button type="submit">Logout</button>
+        </form>
+      {% else %}
+        <a href="{{ url_for('admin_login') }}">Admin</a>
+        <a href="{{ url_for('voter_login') }}">Voter Login</a>
+      {% endif %}
+    </nav>
+  </header>
+
+  <!-- ===== Flash Messages ===== -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-container">
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">
+            {% if category == 'success' %}✅{% elif category == 'error' %}❌{% elif category == 'warning' %}⚠️{% else %}ℹ️{% endif %}
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- ===== Main Content ===== -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <span>TN Votes</span> 2024 &mdash; Tamil Nadu CM Preference Poll &mdash; All rights reserved.
+  </footer>
+
+</body>
+</html>

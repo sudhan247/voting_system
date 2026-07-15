@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+venv/
+instance/voting.db
+aadhaar_downloads/
+proxy.log
+server.log
+*.log
+.env

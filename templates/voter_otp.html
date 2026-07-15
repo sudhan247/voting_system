@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Verify OTP — TN Votes{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-icon">🔑</div>
+    <h2>Verify Your Identity</h2>
+    <p class="auth-subtitle">
+      We sent a 6-digit code to <strong>{{ masked_email }}</strong>.<br>
+      Enter it below to continue.
+    </p>
+
+    <!-- OTP Verification Form -->
+    <form action="{{ url_for('voter_otp') }}" method="post" novalidate id="otpForm">
+      <input type="hidden" name="action" value="verify" />
+      <div class="form-group">
+        <label for="otp">One-Time Password</label>
+        <input
+          type="text"
+          id="otp"
+          name="otp"
+          class="otp-input"
+          placeholder="• • • • • •"
+          maxlength="6"
+          pattern="[0-9]{6}"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          autofocus
+          required
+        />
+      </div>
+
+      <div class="otp-timer" id="timerDisplay">⏱ Code expires in <span id="countdown">10:00</span></div>
+
+      <button type="submit" class="btn btn-green btn-full" style="margin-top:1.2rem">
+        ✅ Verify OTP
+      </button>
+    </form>
+
+    <!-- Resend Form -->
+    <div class="otp-resend">
+      Didn't receive it?&nbsp;
+      <form action="{{ url_for('voter_otp') }}" method="post" style="display:inline">
+        <input type="hidden" name="action" value="resend" />
+        <button type="submit" style="background:none;border:none;color:var(--blue);font-weight:600;cursor:pointer;font-size:0.88rem;padding:0">
+          Resend OTP
+        </button>
+      </form>
+    </div>
+
+    <p style="text-align:center;margin-top:1rem;font-size:0.82rem;color:var(--gray-500)">
+      <a href="{{ url_for('voter_login') }}">← Change email</a>
+    </p>
+  </div>
+</div>
+
+<script>
+  // Countdown timer — purely cosmetic (server enforces expiry)
+  (function () {
+    var totalSeconds = 10 * 60;
+    var display = document.getElementById('countdown');
+
+    function tick() {
+      if (totalSeconds <= 0) {
+        display.textContent = 'Expired';
+        document.getElementById('timerDisplay').style.color = 'var(--red)';
+        return;
+      }
+      var m = Math.floor(totalSeconds / 60);
+      var s = totalSeconds % 60;
+      display.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+      totalSeconds--;
+      setTimeout(tick, 1000);
+    }
+    tick();
+  })();
+
+  // Only allow digits in OTP input
+  document.getElementById('otp').addEventListener('input', function () {
+    this.value = this.value.replace(/\D/g, '').slice(0, 6);
+  });
+</script>
+{% endblock %}

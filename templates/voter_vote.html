@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Cast Your Vote — TN Votes{% endblock %}
+
+{% block content %}
+<div class="vote-wrapper">
+
+  <div class="vote-header">
+    <div class="vote-header-icon">🗳️</div>
+    <h1>Cast Your Vote</h1>
+    <p>Select your preferred Tamil Nadu Chief Minister candidate. Your vote is anonymous and final.</p>
+  </div>
+
+  <div class="vote-warning">
+    ⚠️ <span><strong>Important:</strong> Your vote is final and <u>cannot be changed</u> once submitted.</span>
+  </div>
+
+  <form action="{{ url_for('voter_vote') }}" method="post" id="voteForm" novalidate>
+    <div class="candidates-grid">
+      {% for candidate in candidates %}
+      <label class="candidate-card" for="candidate_{{ candidate.id }}" id="card_{{ candidate.id }}">
+        <input
+          type="radio"
+          name="candidate_id"
+          id="candidate_{{ candidate.id }}"
+          value="{{ candidate.id }}"
+          onchange="selectCandidate({{ candidate.id }})"
+        />
+
+        <div class="candidate-photo-wrap">
+          {% if candidate.image_url %}
+          <img
+            src="{{ candidate.image_url }}"
+            alt="{{ candidate.name }}"
+            class="candidate-photo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          {% endif %}
+          <div class="candidate-avatar" {% if candidate.image_url %}style="display:none"{% endif %}>
+            {{ candidate.name[0] }}
+          </div>
+          <div class="candidate-select-badge">✓ Selected</div>
+        </div>
+
+        <div class="candidate-info">
+          <div class="candidate-card-name">{{ candidate.name }}</div>
+          <span class="candidate-card-party">🏛️ {{ candidate.party }}</span>
+          <p class="candidate-card-desc">{{ candidate.description }}</p>
+        </div>
+
+        <div class="candidate-choose-btn">Choose</div>
+      </label>
+      {% endfor %}
+    </div>
+
+    <div class="vote-actions">
+      <button type="submit" class="btn btn-primary vote-submit-btn" id="submitBtn" disabled>
+        🗳️ &nbsp;Submit My Vote
+      </button>
+      <p class="vote-actions-hint">You must select a candidate before submitting.</p>
+    </div>
+  </form>
+
+</div>
+
+<script>
+  function selectCandidate(selectedId) {
+    document.querySelectorAll('.candidate-card').forEach(function (card) {
+      card.classList.remove('selected');
+    });
+    var selectedCard = document.getElementById('card_' + selectedId);
+    if (selectedCard) selectedCard.classList.add('selected');
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = false;
+    document.querySelector('.vote-actions-hint').style.display = 'none';
+  }
+
+  document.getElementById('voteForm').addEventListener('submit', function () {
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerHTML = '⏳ &nbsp;Submitting…';
+  });
+</script>
+{% endblock %}

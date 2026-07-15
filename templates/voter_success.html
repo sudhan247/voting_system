@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Vote Recorded — TN Votes{% endblock %}
+
+{% block content %}
+<div class="success-wrapper">
+  <div class="success-card">
+    <div class="success-check">✓</div>
+
+    <h2>Vote Recorded!</h2>
+    <p class="success-sub">
+      Thank you for participating in the democratic process.<br>
+      Your vote has been securely recorded and counted.
+    </p>
+
+    {% if candidate_name %}
+    <div class="voted-for-chip">
+      <span class="chip-icon">🗳</span>
+      You voted for: <strong>{{ candidate_name }}</strong>
+    </div>
+    {% endif %}
+
+    <a href="{{ url_for('index') }}" class="btn btn-primary" style="margin-top:0.5rem">
+      🏠 Return Home
+    </a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}TN Votes — Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1 class="hero-title">Welcome to TN Votes</h1>
+  <p class="hero-subtitle">Vote for your preferred Tamil Nadu Chief Minister candidate — secure, anonymous, and tamper-proof.</p>
+
+  <div class="hero-cards">
+    <!-- Admin Portal -->
+    <div class="portal-card admin-card" onclick="window.location='{{ url_for('admin_login') }}'">
+      <span class="portal-icon">🛡️</span>
+      <h3>Administration Portal</h3>
+      <p>Access live voting statistics, manage candidates, and oversee the election process.</p>
+      <a href="{{ url_for('admin_login') }}" class="btn btn-primary">Admin Login</a>
+    </div>
+
+    <!-- Voter Portal -->
+    <div class="portal-card voter-card" onclick="window.location='{{ url_for('voter_login') }}'">
+      <span class="portal-icon">🗳️</span>
+      <h3>Voter Portal</h3>
+      <p>Verify your identity with a one-time code and cast your vote securely and privately.</p>
+      <a href="{{ url_for('voter_login') }}" class="btn btn-green">Cast Your Vote</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

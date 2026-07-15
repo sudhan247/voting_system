@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Voter Login — TN Votes{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <div class="auth-icon">✉️</div>
+    <h2>Voter Login</h2>
+    <p class="auth-subtitle">Enter your email address to begin. You will verify your identity using eAadhaar in the next step.</p>
+
+    <form action="{{ url_for('voter_login') }}" method="post" novalidate>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          class="form-control"
+          placeholder="you@example.com"
+          autocomplete="email"
+          autofocus
+          required
+        />
+        <small style="color:var(--gray-500);font-size:0.78rem;margin-top:0.35rem;display:block">
+          Used only to identify your vote record. Your Aadhaar is verified in the next step.
+        </small>
+      </div>
+
+      <button type="submit" class="btn btn-green btn-full" style="margin-top:0.5rem">
+        Continue to eAadhaar Verification →
+      </button>
+    </form>
+
+    <p style="text-align:center;margin-top:1.4rem;font-size:0.85rem;color:var(--gray-500)">
+      Are you an admin? <a href="{{ url_for('admin_login') }}">Admin Login →</a>
+    </p>
+  </div>
+</div>
+{% endblock %}

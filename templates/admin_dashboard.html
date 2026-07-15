@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — TN Votes{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+
+  <!-- Header -->
+  <div class="dashboard-header">
+    <h1>📊 Admin Dashboard</h1>
+    <span class="badge-live">🟢 LIVE</span>
+  </div>
+
+  <!-- ===== Stats Cards ===== -->
+  <div class="stats-grid">
+    <div class="stat-card blue">
+      <span class="stat-label">Total Voters</span>
+      <span class="stat-value">{{ total_voters }}</span>
+      <span class="stat-icon">👥</span>
+    </div>
+    <div class="stat-card green">
+      <span class="stat-label">Votes Cast</span>
+      <span class="stat-value">{{ votes_cast }}</span>
+      <span class="stat-icon">✅</span>
+    </div>
+    <div class="stat-card amber">
+      <span class="stat-label">Voter Turnout</span>
+      <span class="stat-value">{{ turnout }}%</span>
+      <span class="stat-icon">📈</span>
+    </div>
+    <div class="stat-card purple">
+      <span class="stat-label">Candidates</span>
+      <span class="stat-value">{{ num_candidates }}</span>
+      <span class="stat-icon">🏛️</span>
+    </div>
+  </div>
+
+  <!-- ===== Candidate Results ===== -->
+  <div class="results-section">
+    <h2 class="section-heading">🏆 Candidate Results</h2>
+    {% if candidate_stats %}
+      {% for item in candidate_stats %}
+        <div class="candidate-bar-item">
+          <div class="candidate-bar-header">
+            <div>
+              <span class="candidate-bar-name">{{ item.candidate.name }}</span>
+              <span class="candidate-bar-party">{{ item.candidate.party }}</span>
+            </div>
+            <span class="candidate-bar-meta">
+              {{ item.votes }} vote{{ 's' if item.votes != 1 else '' }} — {{ item.percentage }}%
+            </span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill rank-{{ loop.index }}" style="width: {{ item.percentage }}%"></div>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="color:var(--gray-500);text-align:center;padding:1rem 0">No votes have been cast yet.</p>
+    {% endif %}
+  </div>
+
+  <!-- ===== Recent Votes Table ===== -->
+  <div class="table-section">
+    <h2 class="section-heading">🕐 Recent Votes</h2>
+    {% if recent_votes %}
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Email</th>
+            <th>Aadhaar</th>
+            <th>Voted For</th>
+            <th>Timestamp (UTC)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for vote in recent_votes %}
+          <tr>
+            <td style="color:var(--gray-500)">{{ loop.index }}</td>
+            <td>{{ vote.email }}</td>
+            <td style="font-family:monospace">{{ vote.masked_aadhaar }}</td>
+            <td><strong>{{ vote.candidate_name }}</strong></td>
+            <td style="color:var(--gray-500);font-size:0.82rem">
+              {{ vote.voted_at.strftime('%Y-%m-%d %H:%M:%S') if vote.voted_at else '—' }}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p style="color:var(--gray-500);text-align:center;padding:1rem 0">No votes have been recorded yet.</p>
+    {% endif %}
+  </div>
+
+  <!-- ===== All Voters Table ===== -->
+  <div class="table-section">
+    <h2 class="section-heading">👥 All Registered Voters</h2>
+    {% if all_voters %}
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Email</th>
+            <th>Aadhaar (Masked)</th>
+            <th>File Captured</th>
+            <th>Voted</th>
+            <th>Voted At (UTC)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for voter in all_voters %}
+          <tr>
+            <td style="color:var(--gray-500)">{{ loop.index }}</td>
+            <td>{{ voter.email }}</td>
+            <td style="font-family:monospace">{{ mask_aadhaar(voter.aadhaar_number) if voter.aadhaar_number else '—' }}</td>
+            <td>
+              {% if voter.aadhaar_file_path %}
+                <span class="badge badge-yes">✓ Yes</span>
+              {% else %}
+                <span class="badge badge-no">✗ No</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if voter.has_voted %}
+                <span class="badge badge-yes">✓ Yes</span>
+              {% else %}
+                <span class="badge badge-no">✗ No</span>
+              {% endif %}
+            </td>
+            <td style="color:var(--gray-500);font-size:0.82rem">
+              {% if voter.voted_at %}
+                {{ voter.voted_at.strftime('%Y-%m-%d %H:%M:%S') }}
+              {% else %}
+                —
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p style="color:var(--gray-500);text-align:center;padding:1rem 0">No voters registered yet.</p>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}
